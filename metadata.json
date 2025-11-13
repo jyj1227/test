@@ -1,0 +1,5 @@
+{
+  "name": "교과서 핵심 쏙쏙 퀴즈",
+  "description": "교과서 지문을 제공하면 그에 기반한 퀴즈 10문제씩 제작해주기 ",
+  "requestFramePermissions": []
+}

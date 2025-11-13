@@ -1,0 +1,406 @@
+:root {
+  --background-color: #1a0c2e;
+  --primary-text: #ffffff;
+  --neon-pink: #ff00ff;
+  --neon-blue: #00ffff;
+  --neon-green: #39ff14;
+  --neon-red: #ff1b1b;
+  --disabled-color: #5c5c7a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background-color);
+  color: var(--primary-text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  max-width: 800px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0% { text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue); }
+  50% { text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink); }
+  100% { text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes burst {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes sticker-fly {
+  from { transform: translateY(100vh) scale(0.2) rotate(-360deg); opacity: 0; }
+  to { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+}
+
+.screen {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* --- General Components --- */
+h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  animation: pulse 4s infinite;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--neon-pink);
+    text-shadow: 0 0 5px var(--neon-pink);
+}
+
+button {
+  font-family: 'Poppins', sans-serif;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--primary-text);
+  background-color: transparent;
+  border: 3px solid var(--neon-blue);
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 5px var(--neon-blue), 0 0 15px var(--neon-blue), inset 0 0 5px var(--neon-blue);
+  text-shadow: 0 0 3px var(--neon-blue);
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--neon-blue);
+  color: var(--background-color);
+  box-shadow: 0 0 10px var(--neon-blue), 0 0 25px var(--neon-blue), 0 0 50px var(--neon-blue), inset 0 0 5px var(--neon-blue);
+}
+
+button:disabled {
+  border-color: var(--disabled-color);
+  color: var(--disabled-color);
+  cursor: not-allowed;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.button-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.info-message {
+    margin-top: 25px;
+    font-size: 1.1rem;
+    color: var(--neon-blue);
+    line-height: 1.6;
+}
+
+/* --- Teacher Home Screen --- */
+.teacher-home-screen textarea {
+  width: 100%;
+  height: 200px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 2px solid var(--neon-pink);
+  border-radius: 10px;
+  padding: 15px;
+  color: var(--primary-text);
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  margin-bottom: 20px;
+  resize: vertical;
+}
+
+.teacher-home-screen textarea::placeholder {
+  color: #ccc;
+}
+
+.loading-indicator {
+  font-size: 1.5rem;
+  margin-top: 20px;
+}
+
+.error-message {
+  color: var(--neon-red);
+  margin-top: 15px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+
+/* --- Quiz Ready Screen --- */
+.quiz-ready-screen p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.quiz-preview {
+  margin-top: 40px;
+  text-align: left;
+  background-color: rgba(0,0,0,0.2);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--neon-pink);
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.quiz-preview h3 {
+  font-size: 1.5rem;
+  color: var(--neon-blue);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.preview-item {
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px dashed var(--disabled-color);
+}
+.preview-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.preview-item h4 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.preview-item ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 10px;
+}
+
+.preview-item li {
+  padding: 5px 0;
+}
+
+.preview-item .correct-answer {
+  color: var(--neon-green);
+  font-weight: bold;
+}
+
+.preview-explanation {
+  font-size: 0.9rem;
+  color: #ccc;
+  line-height: 1.5;
+}
+
+
+/* --- Quiz Screen --- */
+.quiz-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.passage-container {
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 15px;
+  background: rgba(0,0,0,0.2);
+  border: 1px solid var(--neon-blue);
+  border-radius: 8px;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.question-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--neon-blue);
+  text-shadow: 0 0 5px var(--neon-blue);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.option-button {
+  width: 100%;
+  padding: 20px;
+  text-align: left;
+  background-color: rgba(0,0,0,0.2);
+  border: 2px solid var(--neon-pink);
+  box-shadow: 0 0 5px var(--neon-pink), inset 0 0 5px var(--neon-pink);
+}
+
+.option-button:hover:not(:disabled) {
+  background-color: var(--neon-pink);
+  color: var(--background-color);
+  box-shadow: 0 0 10px var(--neon-pink), 0 0 25px var(--neon-pink);
+}
+
+.option-button.selected {
+  background-color: var(--neon-pink);
+  color: var(--background-color);
+}
+
+.option-button.correct {
+  border-color: var(--neon-green);
+  background-color: rgba(57, 255, 20, 0.2);
+  color: var(--primary-text);
+  box-shadow: 0 0 10px var(--neon-green), 0 0 25px var(--neon-green);
+  animation: burst 0.3s ease-out;
+}
+
+.option-button.incorrect {
+  border-color: var(--neon-red);
+  background-color: rgba(255, 27, 27, 0.2);
+  color: var(--primary-text);
+  box-shadow: 0 0 10px var(--neon-red), 0 0 25px var(--neon-red);
+  animation: shake 0.5s ease-in-out;
+}
+
+.feedback-container {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  animation: fadeIn 0.5s;
+}
+
+.feedback-container.correct {
+  border: 2px solid var(--neon-green);
+}
+
+.feedback-container.incorrect {
+  border: 2px solid var(--neon-red);
+}
+
+.feedback-text {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.feedback-text.correct {
+  color: var(--neon-green);
+}
+
+.feedback-text.incorrect {
+  color: var(--neon-red);
+}
+
+.explanation-text {
+  margin-top: 10px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.quiz-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.progress-text {
+    font-size: 1.2rem;
+}
+
+/* --- Scoreboard Screen --- */
+.scoreboard-screen h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--neon-pink);
+    text-shadow: 0 0 5px var(--neon-pink);
+}
+.score-summary {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+.sticker-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    background-color: rgba(0,0,0,0.3);
+    border-radius: 15px;
+    min-height: 250px;
+}
+.sticker {
+    font-size: 4rem;
+    line-height: 1;
+    animation: fadeIn 0.5s;
+    transition: transform 0.3s ease;
+}
+
+.sticker:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+/* --- Sticker Modal --- */
+.sticker-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.sticker-modal-content {
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.sticker-modal-content h2 {
+    font-size: 2.5rem;
+    color: var(--neon-green);
+    margin-bottom: 20px;
+}
+
+.sticker.celebration {
+    font-size: 8rem;
+    animation: sticker-fly 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-shadow: 0 0 10px var(--neon-yellow), 0 0 25px var(--neon-yellow), 0 0 50px var(--neon-yellow);
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    .question-text {
+        font-size: 1.2rem;
+    }
+    button {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+}
